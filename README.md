@@ -5,15 +5,17 @@
 
 ## 📖 Overview
 
-**BankCheckNLP** was developed as a term project for the ICS472 (Natural Language Processing) course. It is an experimental pipeline designed to extract and verify information from Arabic bank checks. Operating in a highly constrained regime (trained on a custom dataset of just **1,528 samples**), this project explores an **integer-conditioned cross-modal reranking** approach to improve Arabic handwritten text recognition, addressing the challenge of limited data.
+**Disclaimer: In all honesty, this is a student experiment and a lot of the codebase was "vibecoded".**
 
-By leveraging the grammatical structure of Arabic numerals and performing forced alignment over CTC logits, the pipeline forces consensus between the easily readable "courtesy amount" (digits) and the highly complex "legal amount" (Arabic cursive text).
+This repository contains the code for our ICS472 (Natural Language Processing) term project. It is an experimental pipeline that tries to read Arabic bank checks using an extremely limited dataset (just 1,528 samples).
+
+To get around the lack of data, we used a trick: we extract the easy-to-read numbers (courtesy amount), use a custom Arabic number grammar to generate possible word spellings, and use CTC forced-alignment to pick the most likely spelling from the hard-to-read handwritten cursive (legal amount).
 
 ## ✨ Key Highlights
 
-- **Custom Data-Starved Regime**: Explores training behavior and model limitations when using only 1,528 handwritten training samples.
-- **Cross-Modal Reranker**: Introduces a verification step that maps extracted courtesy integers to valid Arabic legal string candidates using a custom grammar parser.
-- **Performance Improvement**: Improved Legal Amount Exact Match (EM) accuracy from `1.67%` to `32.2%` through grammar-conditioned CTC forced alignment, without requiring additional training data.
+- **Data-Starved Regime**: We only had 1,528 training samples, so standard handwriting recognition failed heavily.
+- **Cross-Modal Trick**: Instead of trying to read the Arabic text directly, we used the extracted numbers to constrain and verify the text prediction.
+- **Results**: Accuracy jumped from `1.67%` to `32.2%`. It's still low in absolute terms, but it demonstrates that the integer-conditioning trick actually helps.
 
 ## 🏗 Architecture
 
