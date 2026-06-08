@@ -1,0 +1,88 @@
+.env
+annotations/users.json
+annotations/session_secret.txt
+annotations/cache/
+
+# Local environments and OS/editor noise
+.DS_Store
+__pycache__/
+*.pyc
+.venv*/
+venv/
+
+# Licensed/private image data and derived image caches
+CheckImages/*
+!CheckImages/README.md
+!CheckImages/*.tif
+!CheckImages/*.tiff
+CheckImages-Test/*
+!CheckImages-Test/*.tif
+!CheckImages-Test/*.tiff
+tmp_yolo*/
+exports/
+runs/
+results/
+
+# Deploy state — vast.ai instance metadata
+deploy/.state/
+deploy/.state_partb/
+codex_pilot/
+flash31_overlays/
+
+# Local Claude Code config / agent state
+.claude/
+
+# Derived training data + model weights (too large for git, see models/CHECKPOINTS.md)
+dataset/
+models/*.pt
+viewer_test/
+
+# Large tarballs/archives
+*.tar.gz
+
+# Local experiment outputs
+*.log
+*_results.json
+*_annotated.jpg
+*_overlay*.png
+fewshot_*.png
+gemini_*.png
+pro31_*.png
+reference*.png
+viewer.html
+bbox_visualization.html
+
+# Dataset viewer — keep the source HTML/build script tracked,
+# but the converted JPEGs and bundled JSON data are derived.
+viewer/img/
+viewer/data.js
+viewer/_preview_*.png
+
+# Raw incoming dataset drop (zip + extracted) — derived `dataset/` is the canonical copy.
+dataset_incoming/
+"NLP-Project-*.zip"
+"*.zip"
+annotation_test_10.json
+legal_area_zoomed.png
+yolo11n.pt
+
+# One-off scripts that contained local API experiments/secrets during research.
+annotate_single.py
+annotate_norm.py
+openai_vision_run.py
+qwen_vl_run.py
+qwen25_vl_run.py
+gemini_31_pro_run.py
+gemini_pro_run.py
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.toc
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+CheckImages/
+data/
+annotations/
